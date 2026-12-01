@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Gridline Private</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Gridline <span>Private</span></div>
+  <nav id="nav" hidden>
+    <button data-view="register" class="on">Register</button>
+    <button data-view="inbox">Inbox</button>
+    <button data-view="dossiers">Dossiers</button>
+  </nav>
+  <div class="who"><span id="who"></span><button id="signout" hidden>Sign out</button></div>
+</header>
+
+<main>
+  <section id="gate" class="gate">
+    <h1>Restricted</h1>
+    <p>Authorized account only.</p>
+    <button id="signin" class="primary" disabled>Sign in with Google</button>
+    <p id="gate-msg" class="msg"></p>
+  </section>
+
+  <section id="view-register" hidden>
+    <div class="bar">
+      <select id="f-status"><option value="">All statuses</option></select>
+      <input id="f-text" type="search" placeholder="Filter company, role, notes">
+      <span id="count" class="muted"></span>
+      <span class="grow"></span>
+      <a id="sheet-link" target="_blank" rel="noopener noreferrer">Open sheet</a>
+      <button id="add" class="primary">Add opportunity</button>
+    </div>
+    <div class="tablewrap"><table id="reg"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="view-inbox" hidden>
+    <div class="bar">
+      <input id="q" type="search">
+      <button id="q-run" class="primary">Search Gmail</button>
+    </div>
+    <ul id="mail" class="list"></ul>
+  </section>
+
+  <section id="view-dossiers" hidden>
+    <div class="bar">
+      <a id="folder-link" target="_blank" rel="noopener noreferrer">Open Drive folder</a>
+      <span class="grow"></span>
+      <button id="dos-refresh">Refresh</button>
+    </div>
+    <ul id="docs" class="list"></ul>
+  </section>
+</main>
+
+<dialog id="edit">
+  <form id="edit-form" method="dialog">
+    <h2 id="edit-title">Opportunity</h2>
+    <div id="edit-fields" class="grid"></div>
+    <div class="actions">
+      <button type="button" id="mk-dossier">Create dossier doc</button>
+      <span class="grow"></span>
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button id="save" value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+</body>
+</html>
